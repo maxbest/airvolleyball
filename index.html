@@ -94,6 +94,12 @@
     .mobile-label { display: block; color: var(--muted); font-size: .72rem; margin-bottom: 2px; }
     summary { min-height: 44px; }
   }
+
+  .evidence-hint { margin: 0 0 12px; font-size: .82rem; color: var(--muted); }
+  .evidence-guide { padding: 7px 8px; border-left: 2px solid #9bb9a9; background: #e9f2ec; }
+  .evidence-guide strong { display: block; color: var(--teal); margin-bottom: 3px; }
+  details[data-evidence="pending"] .feature-title { color: var(--muted); }
+  details a { display: inline-block; padding-block: 3px; }
 </style>
 </head>
 <body>
@@ -108,170 +114,46 @@
     <div class="tabs" role="group" aria-label="功能分组"><button type="button" aria-pressed="false" aria-controls="player" data-section="player">球友与报名</button><button type="button" aria-pressed="false" aria-controls="organizer" data-section="organizer">组织运营</button><button type="button" aria-pressed="false" aria-controls="league" data-section="league">赛事与数据</button></div>
     <div class="filter"><label for="platform">筛选平台</label><select id="platform"><option value="">全部平台</option><option value="0">ClubNTeam · 气排球</option><option value="1">OpenSports · 匹克球</option><option value="2">Spawtz · 社交躲避球</option><option value="3">NSW 躲避球联赛 · 竞技躲避球</option><option value="4">revSPORT · 地板球、气排球</option><option value="5">Ultimate Central · 团队飞盘</option><option value="6">UDisc · 飞盘高尔夫</option><option value="7">PlayHQ · 多项目体育赛事</option><option value="8">Member Jungle · 匹克球</option></select></div>
   </div>
-  <ul class="legend" aria-label="核查标记"><li><span class="badge live">实页</span> <span>公开使用界面</span></li><li><span class="badge docs">文档</span> <span>官方产品说明</span></li><li><span class="badge case">案例</span> <span>承办方实际用法</span></li><li><span class="badge limit">限制</span> <span>官方说明的功能范围</span></li><li><span class="badge pending">待核实</span> <span>公开证据不足</span></li></ul>
-  <section class="group" id="player" aria-labelledby="player-title">
+  <ul class="legend" aria-label="核查标记"><li><span class="badge live">实页</span> <span>实测可见的公开界面</span></li><li><span class="badge docs">文档</span> <span>官方说明的产品能力</span></li><li><span class="badge case">案例</span> <span>具体组织的使用例子</span></li><li><span class="badge limit">限制</span> <span>官方明确的适用范围</span></li><li><span class="badge pending">待核实</span> <span>公开资料不足</span></li></ul>
+  <p class="evidence-hint">展开功能，查看可确认的内容和原页位置。带定位的链接会尝试直接跳到对应段落。</p><section class="group" id="player" aria-labelledby="player-title">
     <h2 id="player-title">球友与报名</h2>
     <table aria-labelledby="player-title">
       <colgroup><col class="platform-col"><col class="sport-col"><col span="4" class="feature-col"></colgroup>
       <thead><tr><th scope="col">平台</th><th scope="col">运动项目／案例</th><th scope="col">发现</th><th scope="col">会员／账号</th><th scope="col">报名</th><th scope="col">候补</th></tr></thead><tbody><tr data-platform="0">
       <th scope="row"><span>ClubNTeam</span></th>
-      <td class="sport"><span>气排球</span><small>悉尼及墨尔本</small></td><td><span class="mobile-label" aria-hidden="true">发现</span><details>
-    <summary><span class="feature-title">城市场次</span><span class="badge live">实页</span></summary>
-    <p>悉尼可按星期、俱乐部和场馆筛选，中英切换。墨尔本也有场次入口。</p>
-    <a href="https://www.clubnteam.com/sydney/sessions?sport=light-volleyball" aria-label="ClubNTeam · 城市场次的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">会员／账号</span><details>
-    <summary><span class="feature-title">邀请码</span><span class="badge live">实页</span></summary>
-    <p>已有账号可登录，新成员可向管理员取得俱乐部或队伍邀请码，另有找回密码。</p>
-    <a href="https://www.clubnteam.com/sydney/sessions/dd8ff1c2-c11c-337e-85d0-99b86d23c0c2" aria-label="ClubNTeam · 邀请码的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">报名</span><details>
-    <summary><span class="feature-title">登录预订</span><span class="badge live">实页</span></summary>
-    <p>常规球局有独立详情和登录预订入口。访客可以先看时间、场地及费用。</p>
-    <a href="https://www.clubnteam.com/sydney/sessions/dd8ff1c2-c11c-337e-85d0-99b86d23c0c2" aria-label="ClubNTeam · 登录预订的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">候补</span><span class="unknown">待核实</span></td>
+      <td class="sport"><span>气排球</span><small>悉尼及墨尔本</small></td><td><span class="mobile-label" aria-hidden="true">发现</span><details data-evidence="live"><summary><span class="feature-title">按星期、俱乐部和场馆筛选</span><span class="badge live">实页</span></summary><p class="claim">悉尼每周活动页有三类筛选，可以从列表进入具体球局。</p><p class="evidence-guide"><strong>原页位置</strong>页首三个下拉框「All days」「All clubs」「All venues」。</p><a href="https://www.clubnteam.com/sydney/sessions?sport=light-volleyball" aria-label="ClubNTeam · 按星期、俱乐部和场馆筛选的核查依据" target="_blank" rel="noopener noreferrer">打开原界面 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">会员／账号</span><details data-evidence="live"><summary><span class="feature-title">俱乐部邀请码</span><span class="badge live">实页</span></summary><p class="claim">示例活动页提示向俱乐部管理员获取登录邀请码。</p><p class="evidence-guide"><strong>原页位置</strong>「活动说明」下的「登录邀请码可向俱乐部管理员获取」。</p><a href="https://www.clubnteam.com/sydney/sessions/dd8ff1c2-c11c-337e-85d0-99b86d23c0c2" aria-label="ClubNTeam · 俱乐部邀请码的核查依据" target="_blank" rel="noopener noreferrer">打开原界面 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">报名</span><details data-evidence="live"><summary><span class="feature-title">登录预订入口</span><span class="badge live">实页</span></summary><p class="claim">该球局详情提供登录预订入口，实际确认席位需要登录。</p><p class="evidence-guide"><strong>原页位置</strong>页面按钮「登录预订名额」。</p><a href="https://www.clubnteam.com/sydney/sessions/dd8ff1c2-c11c-337e-85d0-99b86d23c0c2" aria-label="ClubNTeam · 登录预订入口的核查依据" target="_blank" rel="noopener noreferrer">打开原界面 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">候补</span><details data-evidence="pending"><summary><span class="feature-title">候补规则</span><span class="badge pending">待核实</span></summary><p class="claim">公开球局资料不足以确认候补是否存在或如何递补。</p></details></td>
     </tr>
 <tr data-platform="1">
       <th scope="row"><span>OpenSports</span></th>
-      <td class="sport"><span>匹克球</span><small>Avalon Beach 球局预订</small></td><td><span class="mobile-label" aria-hidden="true">发现</span><details>
-    <summary><span class="feature-title">水平筛选</span><span class="badge case">案例</span></summary>
-    <p>Avalon 官网可按星期、水平、频次挑场，再去 OpenSports。</p>
-    <a href="https://www.avalonbeachpickleball.org.au/pickleball-sessions" aria-label="OpenSports · 水平筛选的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">会员／账号</span><details>
-    <summary><span class="feature-title">群组会员</span><span class="badge docs">文档</span></summary>
-    <p>一账号可加入多个群组，产品有会员和通行证。</p>
-    <a href="https://opensports.net/pricing" aria-label="OpenSports · 群组会员的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">报名</span><details>
-    <summary><span class="feature-title">活动预订</span><span class="badge case">案例</span></summary>
-    <p>Avalon 用 OpenSports 处理场次预订，并提供新手入门课。</p>
-    <a href="https://www.avalonbeachpickleball.org.au/opensports" aria-label="OpenSports · 活动预订的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">候补</span><details>
-    <summary><span class="feature-title">限时确认</span><span class="badge docs">文档</span></summary>
-    <p>按队列通知，腾位后限时确认，拒绝或超时继续下一位。</p>
-    <a href="https://opensports.net/waitlist" aria-label="OpenSports · 限时确认的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td>
+      <td class="sport"><span>匹克球</span><small>Avalon Beach 球局预订</small></td><td><span class="mobile-label" aria-hidden="true">发现</span><details data-evidence="case"><summary><span class="feature-title">俱乐部按水平列场次</span><span class="badge case">案例</span></summary><p class="claim">Avalon 在俱乐部官网列出不同水平的球局，提示用 OpenSports 预订。</p><p class="evidence-guide"><strong>原页位置</strong>「Club Pickleball Sessions」下的场次和结尾预订提示。</p><a href="https://www.avalonbeachpickleball.org.au/pickleball-sessions#:~:text=bookings%20are%20essential%20via%20OpenSports" aria-label="OpenSports · 俱乐部按水平列场次的核查依据" target="_blank" rel="noopener noreferrer">打开本地案例 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">会员／账号</span><details data-evidence="docs"><summary><span class="feature-title">年费会员方案</span><span class="badge docs">文档</span></summary><p class="claim">组织者可设年度会员及单场优惠。</p><p class="evidence-guide"><strong>原页位置</strong>官方年费会员设置教程，查看定价及每场优惠的配置步骤。</p><a href="https://opensports.net/blog/set-up-annual-memberships-with-per-session-discounts" aria-label="OpenSports · 年费会员方案的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">报名</span><details data-evidence="case"><summary><span class="feature-title">预约入门课</span><span class="badge case">案例</span></summary><p class="claim">Avalon 的操作说明将球友引到 OpenSports 的 Events 入口预约入门课。</p><p class="evidence-guide"><strong>原页位置</strong>「How to join the ABPA OpenSports group via the Web」第 4 步。</p><a href="https://www.avalonbeachpickleball.org.au/opensports#:~:text=book%20in%20for%20an%20Introductory%20lesson" aria-label="OpenSports · 预约入门课的核查依据" target="_blank" rel="noopener noreferrer">打开本地案例 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">候补</span><details data-evidence="docs"><summary><span class="feature-title">按序限时递补</span><span class="badge docs">文档</span></summary><p class="claim">腾出位置后按顺序通知，首位拒绝或超时后通知下一位。</p><p class="evidence-guide"><strong>原页位置</strong>「Ordered spots on the waitlist」及页面下方的处理流程。</p><a href="https://opensports.net/waitlist#:~:text=Ordered%20spots%20on%20the%20waitlist" aria-label="OpenSports · 按序限时递补的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td>
     </tr>
 <tr data-platform="2">
       <th scope="row"><span>Spawtz</span></th>
-      <td class="sport"><span>社交躲避球</span><small>Dodgeball Sydney</small></td><td><span class="mobile-label" aria-hidden="true">发现</span><details>
-    <summary><span class="feature-title">场馆筛选</span><span class="badge live">实页</span></summary>
-    <p>Dodgeball Sydney 可按场馆、运动和星期看联赛。</p>
-    <a href="https://dodgeballsydney.spawtz.com/Registration/Leagues" aria-label="Spawtz · 场馆筛选的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">会员／账号</span><details>
-    <summary><span class="feature-title">会员到期</span><span class="badge docs">文档</span></summary>
-    <p>可记录会员资格、到期及续费，向成员发送提醒。</p>
-    <a href="https://www.spawtz.com/Products/index.html" aria-label="Spawtz · 会员到期的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">报名</span><details>
-    <summary><span class="feature-title">个人／整队</span><span class="badge docs">文档</span></summary>
-    <p>支持个人和队伍登记，并把个人登记者编成队。</p>
-    <a href="https://www.spawtz.com/Products/index.html" aria-label="Spawtz · 个人／整队的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">候补</span><details>
-    <summary><span class="feature-title">人工候补</span><span class="badge docs">文档</span></summary>
-    <p>联赛可直入候补，由管理员移入联赛或联系。</p>
-    <a href="https://spawtzsupport.motio.com.au/portal/en/kb/articles/individuals-registering-for-a-league" aria-label="Spawtz · 人工候补的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td>
+      <td class="sport"><span>社交躲避球</span><small>Dodgeball Sydney</small></td><td><span class="mobile-label" aria-hidden="true">发现</span><details data-evidence="live"><summary><span class="feature-title">按场馆和星期找联赛</span><span class="badge live">实页</span></summary><p class="claim">Dodgeball Sydney 的 Spawtz 实例把场馆、运动和星期用作筛选。</p><p class="evidence-guide"><strong>原页位置</strong>Leagues 页的 Venue、Sport 和 Days 三个下拉框。</p><a href="https://dodgeballsydney.spawtz.com/Registration/Leagues" aria-label="Spawtz · 按场馆和星期找联赛的核查依据" target="_blank" rel="noopener noreferrer">打开原界面 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">会员／账号</span><details data-evidence="docs"><summary><span class="feature-title">会员到期记录</span><span class="badge docs">文档</span></summary><p class="claim">官方说明可记录会费到期、会员过期并查待续费名单。</p><p class="evidence-guide"><strong>原页位置</strong>「Create and Track Memberships」段。</p><a href="https://www.spawtz.com/Products/index.html#:~:text=Create%20and%20Track%20Memberships" aria-label="Spawtz · 会员到期记录的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">报名</span><details data-evidence="docs"><summary><span class="feature-title">个人及整队登记</span><span class="badge docs">文档</span></summary><p class="claim">支持个人、整队线上登记，也可把个人登记者编成队伍。</p><p class="evidence-guide"><strong>原页位置</strong>「Accept Registrations Online」段。</p><a href="https://www.spawtz.com/Products/index.html#:~:text=Accept%20Registrations%20Online" aria-label="Spawtz · 个人及整队登记的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">候补</span><details data-evidence="docs"><summary><span class="feature-title">联赛候补操作</span><span class="badge docs">文档</span></summary><p class="claim">支持为联赛开启候补，并处理候补名单上的登记。</p><p class="evidence-guide"><strong>原页位置</strong>官方「Waiting List Functionality for Leagues」。</p><a href="https://spawtzsupport.motio.com.au/portal/en/kb/articles/waiting-list-functionality-for-leagues" aria-label="Spawtz · 联赛候补操作的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td>
     </tr>
 <tr data-platform="3">
       <th scope="row"><span>NSW 躲避球联赛</span></th>
-      <td class="sport"><span>竞技躲避球</span><small>NSW 州联赛官网</small></td><td><span class="mobile-label" aria-hidden="true">发现</span><details>
-    <summary><span class="feature-title">赛事目录</span><span class="badge live">实页</span></summary>
-    <p>有赛季入口、历史赛事、公告、规则和学校项目。</p>
-    <a href="https://www.nswdodgeball.org/" aria-label="NSW 躲避球联赛 · 赛事目录的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">会员／账号</span><details>
-    <summary><span class="feature-title">管理员入口</span><span class="badge live">实页</span></summary>
-    <p>公开页只确认管理员入口。会员、角色与续费待核实。</p>
-    <a href="https://www.nswdodgeball.org/" aria-label="NSW 躲避球联赛 · 管理员入口的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">报名</span><details>
-    <summary><span class="feature-title">个人／整队</span><span class="badge live">实页</span></summary>
-    <p>赛季内可选择个人或整队登记，截止后停止报名。</p>
-    <a href="https://www.nswdodgeball.org/registration" aria-label="NSW 躲避球联赛 · 个人／整队的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">候补</span><span class="unknown">待核实</span></td>
+      <td class="sport"><span>竞技躲避球</span><small>NSW 州联赛官网</small></td><td><span class="mobile-label" aria-hidden="true">发现</span><details data-evidence="live"><summary><span class="feature-title">公开赛季入口</span><span class="badge live">实页</span></summary><p class="claim">州联赛有独立的 2026 赛季页，收录该季比赛信息。</p><p class="evidence-guide"><strong>原页位置</strong>「Season 2026」标题和下方赛季栏目。</p><a href="https://www.nswdodgeball.org/seasons/2026" aria-label="NSW 躲避球联赛 · 公开赛季入口的核查依据" target="_blank" rel="noopener noreferrer">打开原界面 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">会员／账号</span><details data-evidence="pending"><summary><span class="feature-title">会员与续费</span><span class="badge pending">待核实</span></summary><p class="claim">公开页不足以确认会员账户、分权和续费流程。</p></details></td><td><span class="mobile-label" aria-hidden="true">报名</span><details data-evidence="live"><summary><span class="feature-title">个人与整队报名</span><span class="badge live">实页</span></summary><p class="claim">联赛公开提供球员和球队报名入口，是否开放取决于赛期。</p><p class="evidence-guide"><strong>原页位置</strong>页面标题「Player and team registration」。</p><a href="https://www.nswdodgeball.org/registration" aria-label="NSW 躲避球联赛 · 个人与整队报名的核查依据" target="_blank" rel="noopener noreferrer">打开原界面 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">候补</span><details data-evidence="pending"><summary><span class="feature-title">联赛候补</span><span class="badge pending">待核实</span></summary><p class="claim">公开报名资料未能证明有候补名单或自动递补。</p></details></td>
     </tr>
 <tr data-platform="4">
       <th scope="row"><span>revSPORT</span></th>
-      <td class="sport"><span>地板球、气排球</span><small>Floorball NSW、Volleyball NSW</small></td><td><span class="mobile-label" aria-hidden="true">发现</span><details>
-    <summary><span class="feature-title">协会活动页</span><span class="badge live">实页</span></summary>
-    <p>Floorball NSW 在 revSPORT 网站集中公布州级活动。</p>
-    <a href="https://www.revolutionise.com.au/floorballnsw" aria-label="revSPORT · 协会活动页的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">会员／账号</span><details>
-    <summary><span class="feature-title">会员管理</span><span class="badge docs">文档</span></summary>
-    <p>会员档案、自定义表单及分组，权限和核验依配置。</p>
-    <a href="https://www.revolutionise.com.au/platform-features/" aria-label="revSPORT · 会员管理的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">报名</span><details>
-    <summary><span class="feature-title">活动／队伍</span><span class="badge live">实页</span></summary>
-    <p>Volleyball NSW 气排球赛事有整队报名及会员核验要求。</p>
-    <a href="https://www.volleyballnsw.com.au/events/390424" aria-label="revSPORT · 活动／队伍的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">候补</span><details>
-    <summary><span class="feature-title">候补票／名单</span><span class="badge case">案例</span></summary>
-    <p>本地已有候补票或者运动项目候补的使用案例，自动递补和限时规则待核实。</p>
-    <a href="https://www.revolutionise.com.au/qut/social-sport/terms-and-conditions" aria-label="revSPORT · 候补票／名单的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td>
+      <td class="sport"><span>地板球、气排球</span><small>Floorball NSW、Volleyball NSW</small></td><td><span class="mobile-label" aria-hidden="true">发现</span><details data-evidence="live"><summary><span class="feature-title">地板球协会入口</span><span class="badge live">实页</span></summary><p class="claim">Floorball NSW 用 revSPORT 运行州协会站点。</p><p class="evidence-guide"><strong>原页位置</strong>站点标题「Floorball NSW」和活动入口。</p><a href="https://www.revolutionise.com.au/floorballnsw" aria-label="revSPORT · 地板球协会入口的核查依据" target="_blank" rel="noopener noreferrer">打开原界面 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">会员／账号</span><details data-evidence="docs"><summary><span class="feature-title">会员档案与表单</span><span class="badge docs">文档</span></summary><p class="claim">产品支持维护会员库并定制会籍表单。</p><p class="evidence-guide"><strong>原页位置</strong>官方「memberships」段的会员数据库与表单说明。</p><a href="https://www.revolutionise.com.au/platform-features/#memberships" aria-label="revSPORT · 会员档案与表单的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">报名</span><details data-evidence="live"><summary><span class="feature-title">赛事登记与资格核验</span><span class="badge live">实页</span></summary><p class="claim">Volleyball NSW 的气排球多元文化杯设有登记说明，并声明赛日核验会员。</p><p class="evidence-guide"><strong>原页位置</strong>「Registrations」以及「Membership Requirement」。此届报名已结束。</p><a href="https://www.volleyballnsw.com.au/events/390424#:~:text=Membership%20Requirement" aria-label="revSPORT · 赛事登记与资格核验的核查依据" target="_blank" rel="noopener noreferrer">打开原界面 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">候补</span><details data-evidence="case"><summary><span class="feature-title">活动式候补登记</span><span class="badge case">案例</span></summary><p class="claim">QUT 触式橄榄球在 revSPORT 单独发布候补登记。这个案例只确认候补入口。</p><p class="evidence-guide"><strong>原页位置</strong>活动标题含「Touch Waitlist Semester 1 2026」。</p><a href="https://www.revolutionise.com.au/quttouch/events/341115" aria-label="revSPORT · 活动式候补登记的核查依据" target="_blank" rel="noopener noreferrer">打开本地案例 <span aria-hidden="true">↗</span></a></details></td>
     </tr>
 <tr data-platform="5">
       <th scope="row"><span>Ultimate Central</span></th>
-      <td class="sport"><span>团队飞盘</span><small>NSW Ultimate</small></td><td><span class="mobile-label" aria-hidden="true">发现</span><details>
-    <summary><span class="feature-title">赛事目录</span><span class="badge live">实页</span></summary>
-    <p>NSW 州赛在 Ultimate Central 公开详情。州级找俱乐部地图独立存在。</p>
-    <a href="https://www.nswultimate.au/e/nsw-ultimate-championships-2027" aria-label="Ultimate Central · 赛事目录的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">会员／账号</span><details>
-    <summary><span class="feature-title">会员分级</span><span class="badge docs">文档</span></summary>
-    <p>支持会员等级、家长代报、队伍角色与免责声明。</p>
-    <a href="https://help.ultimatecentral.com/support/solutions/folders/4000002515" aria-label="Ultimate Central · 会员分级的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">报名</span><details>
-    <summary><span class="feature-title">队伍报名</span><span class="badge live">实页</span></summary>
-    <p>州赛有队伍入口，报名时要求登录。官方另有个人和代登记。</p>
-    <a href="https://www.nswultimate.au/e/nsw-ultimate-championships-2027" aria-label="Ultimate Central · 队伍报名的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">候补</span><details>
-    <summary><span class="feature-title">候补状态</span><span class="badge docs">文档</span></summary>
-    <p>报名达到截止条件或分组已满时可标候补。自动递补未确认。</p>
-    <a href="https://help.ultimatecentral.com/support/solutions/articles/4000095218-registration-status" aria-label="Ultimate Central · 候补状态的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td>
+      <td class="sport"><span>团队飞盘</span><small>NSW Ultimate</small></td><td><span class="mobile-label" aria-hidden="true">发现</span><details data-evidence="live"><summary><span class="feature-title">公开州赛活动页</span><span class="badge live">实页</span></summary><p class="claim">NSW Ultimate 用活动页展示州赛资料。</p><p class="evidence-guide"><strong>原页位置</strong>州赛标题和活动详情。</p><a href="https://www.nswultimate.au/e/nsw-ultimate-championships-2027" aria-label="Ultimate Central · 公开州赛活动页的核查依据" target="_blank" rel="noopener noreferrer">打开原界面 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">会员／账号</span><details data-evidence="docs"><summary><span class="feature-title">家长代登记</span><span class="badge docs">文档</span></summary><p class="claim">官方支持家长为孩子登记活动。</p><p class="evidence-guide"><strong>原页位置</strong>专门的「Parent Registration」说明。</p><a href="https://help.ultimatecentral.com/support/solutions/articles/4000046437-parent-registration" aria-label="Ultimate Central · 家长代登记的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">报名</span><details data-evidence="live"><summary><span class="feature-title">州赛队伍登记入口</span><span class="badge live">实页</span></summary><p class="claim">州赛活动页提供队伍登记；提交报名需按站点流程。</p><p class="evidence-guide"><strong>原页位置</strong>进入州赛页的 Register 区域。</p><a href="https://www.nswultimate.au/e/nsw-ultimate-championships-2027" aria-label="Ultimate Central · 州赛队伍登记入口的核查依据" target="_blank" rel="noopener noreferrer">打开原界面 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">候补</span><details data-evidence="docs"><summary><span class="feature-title">候补报名状态</span><span class="badge docs">文档</span></summary><p class="claim">官方说明满员或截止规则作用时，报名可处于候补状态。</p><p class="evidence-guide"><strong>原页位置</strong>「Registration Status」中的 Waitlisted 状态说明。</p><a href="https://help.ultimatecentral.com/support/solutions/articles/4000095218-registration-status" aria-label="Ultimate Central · 候补报名状态的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td>
     </tr>
 <tr data-platform="6">
       <th scope="row"><span>UDisc</span></th>
-      <td class="sport"><span>飞盘高尔夫</span><small>Sydney Disc Golf</small></td><td><span class="mobile-label" aria-hidden="true">发现</span><details>
-    <summary><span class="feature-title">日历／球场</span><span class="badge live">实页</span></summary>
-    <p>悉尼站点显示即将举行、历史场次及球场信息。</p>
-    <a href="https://udisc.com/leagues/sydney-disc-golf-XClwbI/schedule" aria-label="UDisc · 日历／球场的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">会员／账号</span><details>
-    <summary><span class="feature-title">个人账户</span><span class="badge docs">文档</span></summary>
-    <p>支持球员账户和赛事登记。俱乐部会员续费后台未核实。</p>
-    <a href="https://help.udisc.com/en/collections/11612373-for-organizers" aria-label="UDisc · 个人账户的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">报名</span><details>
-    <summary><span class="feature-title">容量与时段</span><span class="badge docs">文档</span></summary>
-    <p>可按总数或组别限额，部分格式可选分组或出发时间。</p>
-    <a href="https://help.udisc.com/en/articles/10705404-how-to-set-up-registration-for-your-league-or-event" aria-label="UDisc · 容量与时段的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">候补</span><span class="unknown">待核实</span></td>
+      <td class="sport"><span>飞盘高尔夫</span><small>Sydney Disc Golf</small></td><td><span class="mobile-label" aria-hidden="true">发现</span><details data-evidence="live"><summary><span class="feature-title">公开联赛日历</span><span class="badge live">实页</span></summary><p class="claim">悉尼飞盘高尔夫联赛的 UDisc 页面分开呈现即将举行和过去的活动。</p><p class="evidence-guide"><strong>原页位置</strong>「Sydney Disc Golf」下的 Schedule、Upcoming 和 Past。</p><a href="https://udisc.com/leagues/sydney-disc-golf-XClwbI/schedule" aria-label="UDisc · 公开联赛日历的核查依据" target="_blank" rel="noopener noreferrer">打开原界面 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">会员／账号</span><details data-evidence="docs"><summary><span class="feature-title">免费球员账户</span><span class="badge docs">文档</span></summary><p class="claim">UDisc 联赛可用免费的 UDisc 账户参加。</p><p class="evidence-guide"><strong>原页位置</strong>球员指南的「How much does it cost?」。</p><a href="https://help.udisc.com/en/articles/10705394-udisc-league-player-guide#:~:text=a%20free%20UDisc%20account" aria-label="UDisc · 免费球员账户的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">报名</span><details data-evidence="docs"><summary><span class="feature-title">人数上限与出发时段</span><span class="badge docs">文档</span></summary><p class="claim">部分模式可总量或按组限额，单人或指定赛制可选卡组及出发时段。</p><p class="evidence-guide"><strong>原页位置</strong>「Using the Formal sign-up template」的 Attendance cap 和「Let players pick their own card or tee time」。</p><a href="https://help.udisc.com/en/articles/10705404-how-to-set-up-registration-for-your-league-or-event#:~:text=Let%20players%20pick%20their%20own%20card%20or%20tee%20time" aria-label="UDisc · 人数上限与出发时段的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">候补</span><details data-evidence="pending"><summary><span class="feature-title">满员候补</span><span class="badge pending">待核实</span></summary><p class="claim">报名人数上限有文档，自动候补和递补待核实。</p></details></td>
     </tr>
 <tr data-platform="7">
       <th scope="row"><span>PlayHQ</span></th>
-      <td class="sport"><span>多项目体育赛事</span><small>澳洲通用平台对照</small></td><td><span class="mobile-label" aria-hidden="true">发现</span><details>
-    <summary><span class="feature-title">俱乐部发现</span><span class="badge docs">文档</span></summary>
-    <p>Discover 查俱乐部、开放报名、赛程、积分榜及赛果。</p>
-    <a href="https://support.playhq.com/hc/en-us/articles/23892350911388-PlayHQ-Websites" aria-label="PlayHQ · 俱乐部发现的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">会员／账号</span><details>
-    <summary><span class="feature-title">会员与权限</span><span class="badge docs">文档</span></summary>
-    <p>有会籍、分角色权限和项目特有的参赛许可。</p>
-    <a href="https://support.playhq.com/hc/en-us/articles/23970568026908-Overview-of-the-PlayHQ-Admin-Portal-menu-and-navigation" aria-label="PlayHQ · 会员与权限的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">报名</span><details>
-    <summary><span class="feature-title">队员专属链接</span><span class="badge docs">文档</span></summary>
-    <p>支持个人、队伍及队员直入所属队伍报名。</p>
-    <a href="https://support.playhq.com/hc/en-us/articles/23953196535452-Getting-Started-Setting-up-Competitions-Fixtures-in-PlayHQ" aria-label="PlayHQ · 队员专属链接的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">候补</span><span class="unknown">待核实</span></td>
+      <td class="sport"><span>多项目体育赛事</span><small>澳洲通用平台对照</small></td><td><span class="mobile-label" aria-hidden="true">发现</span><details data-evidence="docs"><summary><span class="feature-title">搜索俱乐部</span><span class="badge docs">文档</span></summary><p class="claim">Discover 支持按名称查组织，进入组织信息。</p><p class="evidence-guide"><strong>原页位置</strong>官方「Search for an Organisation on the PlayHQ discover site」。</p><a href="https://support.playhq.com/hc/en-us/articles/23897695621404-Search-for-an-Organisation-on-the-PlayHQ-discover-site" aria-label="PlayHQ · 搜索俱乐部的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">会员／账号</span><details data-evidence="docs"><summary><span class="feature-title">限制管理员访问</span><span class="badge docs">文档</span></summary><p class="claim">部分管理员可被限制在获授权的范围。</p><p class="evidence-guide"><strong>原页位置</strong>「Limited Admin Access」里的用途和授权范围。</p><a href="https://support.playhq.com/hc/en-us/articles/30137542099484-Limited-Admin-Access" aria-label="PlayHQ · 限制管理员访问的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">报名</span><details data-evidence="docs"><summary><span class="feature-title">队伍报名表</span><span class="badge docs">文档</span></summary><p class="claim">组织者可配置队伍报名到指定赛季的公开流程。</p><p class="evidence-guide"><strong>原页位置</strong>「Configuring a Team to Season registration form」。</p><a href="https://support.playhq.com/hc/en-us/articles/23976726929052-Configuring-a-Team-to-Season-registration-form" aria-label="PlayHQ · 队伍报名表的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">候补</span><details data-evidence="pending"><summary><span class="feature-title">满额候补</span><span class="badge pending">待核实</span></summary><p class="claim">现有公开注册指导不足以确定通用候补和自动补位。</p></details></td>
     </tr>
 <tr data-platform="8">
       <th scope="row"><span>Member Jungle</span></th>
-      <td class="sport"><span>匹克球</span><small>Avalon Beach 官网与会员</small></td><td><span class="mobile-label" aria-hidden="true">发现</span><details>
-    <summary><span class="feature-title">俱乐部官网</span><span class="badge live">实页</span></summary>
-    <p>Avalon 官网有会员入口，俱乐部球局预订采用 OpenSports。</p>
-    <a href="https://www.avalonbeachpickleball.org.au/membership" aria-label="Member Jungle · 俱乐部官网的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">会员／账号</span><details>
-    <summary><span class="feature-title">会员与续费</span><span class="badge docs">文档</span></summary>
-    <p>支持个人、家庭和团体会员、续费、数字会员卡与标签。</p>
-    <a href="https://api.memberjungle.com/pricing" aria-label="Member Jungle · 会员与续费的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">报名</span><details>
-    <summary><span class="feature-title">活动报名与票务</span><span class="badge docs">文档</span></summary>
-    <p>支持活动报名、票种、容量和成员身份限制。</p>
-    <a href="https://support.memberjungle.com/events-module" aria-label="Member Jungle · 活动报名与票务的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">候补</span><span class="unknown">待核实</span></td>
+      <td class="sport"><span>匹克球</span><small>Avalon Beach 官网与会员</small></td><td><span class="mobile-label" aria-hidden="true">发现</span><details data-evidence="case"><summary><span class="feature-title">俱乐部会员入口</span><span class="badge case">案例</span></summary><p class="claim">Avalon 公布普通会员申请流程，获批球友会收到会员卡和 Member Jungle App 下载指引。</p><p class="evidence-guide"><strong>原页位置</strong>「Apply for Ordinary Membership」第 5 步明确提及 Member Jungle App。</p><a href="https://www.avalonbeachpickleball.org.au/membership#:~:text=download%20the%20Member%20Jungle%20app" aria-label="Member Jungle · 俱乐部会员入口的核查依据" target="_blank" rel="noopener noreferrer">打开本地案例 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">会员／账号</span><details data-evidence="docs"><summary><span class="feature-title">网站和 App 续费</span><span class="badge docs">文档</span></summary><p class="claim">官方说明会员能从网站和 App 办理续费。</p><p class="evidence-guide"><strong>原页位置</strong>「How do Members Renew via Website and App?」分别给出两套步骤。</p><a href="https://support.memberjungle.com/how-do-members-renew-online" aria-label="Member Jungle · 网站和 App 续费的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">报名</span><details data-evidence="docs"><summary><span class="feature-title">活动门票与限购</span><span class="badge docs">文档</span></summary><p class="claim">活动可设在线登记、票价和票种访问限制。</p><p class="evidence-guide"><strong>原页位置</strong>「How to Add a Ticket」及「How to Restrict Ticket Access」。</p><a href="https://support.memberjungle.com/selling-event-tickets#:~:text=How%20to%20Restrict%20Ticket%20Access" aria-label="Member Jungle · 活动门票与限购的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">候补</span><details data-evidence="pending"><summary><span class="feature-title">活动候补</span><span class="badge pending">待核实</span></summary><p class="claim">已核实票数管理，尚缺候补和自动递补流程的直接证据。</p></details></td>
     </tr></tbody>
     </table>
   </section>
@@ -281,167 +163,39 @@
       <colgroup><col class="platform-col"><col class="sport-col"><col span="4" class="feature-col"></colgroup>
       <thead><tr><th scope="col">平台</th><th scope="col">运动项目／案例</th><th scope="col">场次／场地</th><th scope="col">名单／签到</th><th scope="col">通知</th><th scope="col">收款／退款</th></tr></thead><tbody><tr data-platform="0">
       <th scope="row"><span>ClubNTeam</span></th>
-      <td class="sport"><span>气排球</span><small>悉尼及墨尔本</small></td><td><span class="mobile-label" aria-hidden="true">场次／场地</span><details>
-    <summary><span class="feature-title">场地展示</span><span class="badge live">实页</span></summary>
-    <p>公开卡片有时间和场地。后台创建、重复场次和改场仍待核实。</p>
-    <a href="https://www.clubnteam.com/sydney/sessions?sport=light-volleyball" aria-label="ClubNTeam · 场地展示的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">名单／签到</span><span class="unknown">待核实</span></td><td><span class="mobile-label" aria-hidden="true">通知</span><span class="unknown">待核实</span></td><td><span class="mobile-label" aria-hidden="true">收款／退款</span><details>
-    <summary><span class="feature-title">公开标价</span><span class="badge live">实页</span></summary>
-    <p>列表显示费用。站内收款、退款及对账待核实。</p>
-    <a href="https://www.clubnteam.com/sydney/sessions?sport=light-volleyball" aria-label="ClubNTeam · 公开标价的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td>
+      <td class="sport"><span>气排球</span><small>悉尼及墨尔本</small></td><td><span class="mobile-label" aria-hidden="true">场次／场地</span><details data-evidence="live"><summary><span class="feature-title">展示球局时间和场地</span><span class="badge live">实页</span></summary><p class="claim">活动卡片对访客显示开始及结束时间、地址。后台订场或改场流程待核实。</p><p class="evidence-guide"><strong>原页位置</strong>打开悉尼周活动列表，在场次卡片看时钟和地址。</p><a href="https://www.clubnteam.com/sydney/sessions?sport=light-volleyball" aria-label="ClubNTeam · 展示球局时间和场地的核查依据" target="_blank" rel="noopener noreferrer">打开原界面 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">名单／签到</span><details data-evidence="pending"><summary><span class="feature-title">组织者签到和名单</span><span class="badge pending">待核实</span></summary><p class="claim">公开活动页不足以确认名单维护和签到。</p></details></td><td><span class="mobile-label" aria-hidden="true">通知</span><details data-evidence="pending"><summary><span class="feature-title">通知与改场提醒</span><span class="badge pending">待核实</span></summary><p class="claim">尚缺公开资料确认通过哪些渠道通知及能否自动发送。</p></details></td><td><span class="mobile-label" aria-hidden="true">收款／退款</span><details data-evidence="live"><summary><span class="feature-title">球局公开标价</span><span class="badge live">实页</span></summary><p class="claim">活动卡可公开显示费用。站内收费、退款和对账待核实。</p><p class="evidence-guide"><strong>原页位置</strong>悉尼每周活动列表的场次卡片，时段和地址之前的金额。</p><a href="https://www.clubnteam.com/sydney/sessions?sport=light-volleyball" aria-label="ClubNTeam · 球局公开标价的核查依据" target="_blank" rel="noopener noreferrer">打开原界面 <span aria-hidden="true">↗</span></a></details></td>
     </tr>
 <tr data-platform="1">
       <th scope="row"><span>OpenSports</span></th>
-      <td class="sport"><span>匹克球</span><small>Avalon Beach 球局预订</small></td><td><span class="mobile-label" aria-hidden="true">场次／场地</span><details>
-    <summary><span class="feature-title">批量发场</span><span class="badge docs">文档</span></summary>
-    <p>可按周生成多个重复场次并移除个别日期。</p>
-    <a href="https://opensports.net/blog/create-recurring-events-on-opensports?categoryID=3" aria-label="OpenSports · 批量发场的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">名单／签到</span><details>
-    <summary><span class="feature-title">签到与缺席</span><span class="badge docs">文档</span></summary>
-    <p>有名单、签到、缺席记录及群组、活动等管理员权限。</p>
-    <a href="https://opensports.net/help" aria-label="OpenSports · 签到与缺席的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">通知</span><details>
-    <summary><span class="feature-title">邮件／推送</span><span class="badge docs">文档</span></summary>
-    <p>群组消息、活动聊天、通知和候补提醒。</p>
-    <a href="https://opensports.net/help" aria-label="OpenSports · 邮件／推送的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">收款／退款</span><details>
-    <summary><span class="feature-title">收款退款</span><span class="badge docs">文档</span></summary>
-    <p>Stripe 收款，支持自动或人工退款及群组余额。</p>
-    <a href="https://opensports.net/blog/how-do-i-refund-players-who-paid-through-the-appwebsite" aria-label="OpenSports · 收款退款的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td>
+      <td class="sport"><span>匹克球</span><small>Avalon Beach 球局预订</small></td><td><span class="mobile-label" aria-hidden="true">场次／场地</span><details data-evidence="docs"><summary><span class="feature-title">批量创建重复活动</span><span class="badge docs">文档</span></summary><p class="claim">组织者可用周排程一次创建多个重复活动。</p><p class="evidence-guide"><strong>原页位置</strong>官方「Bulk event creator」操作说明。</p><a href="https://opensports.net/blog/create-recurring-events-on-opensports?categoryID=3" aria-label="OpenSports · 批量创建重复活动的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">名单／签到</span><details data-evidence="docs"><summary><span class="feature-title">签到和缺席记录</span><span class="badge docs">文档</span></summary><p class="claim">活动组织者可标记到场和缺席。</p><p class="evidence-guide"><strong>原页位置</strong>官方「How to track event attendance」的签到及 No-show 操作。</p><a href="https://opensports.net/blog/is-there-a-way-to-record-and-track-no-shows" aria-label="OpenSports · 签到和缺席记录的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">通知</span><details data-evidence="docs"><summary><span class="feature-title">邮件和 App 通知</span><span class="badge docs">文档</span></summary><p class="claim">官方分别说明活动提醒等通知何时通过邮件或 App 发送。</p><p class="evidence-guide"><strong>原页位置</strong>「Email vs. App」通知说明以及默认通知类型。</p><a href="https://opensports.net/blog/all-about-notifications-email-vs-app-default-notifications-how-to-change-notifications" aria-label="OpenSports · 邮件和 App 通知的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">收款／退款</span><details data-evidence="docs"><summary><span class="feature-title">活动订单退款</span><span class="badge docs">文档</span></summary><p class="claim">组织者可以对活动订单操作退款。</p><p class="evidence-guide"><strong>原页位置</strong>官方「How to send refunds for event orders」操作步骤。</p><a href="https://opensports.net/blog/how-to-send-refunds-for-event-orders" aria-label="OpenSports · 活动订单退款的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td>
     </tr>
 <tr data-platform="2">
       <th scope="row"><span>Spawtz</span></th>
-      <td class="sport"><span>社交躲避球</span><small>Dodgeball Sydney</small></td><td><span class="mobile-label" aria-hidden="true">场次／场地</span><details>
-    <summary><span class="feature-title">订场和排赛</span><span class="badge docs">文档</span></summary>
-    <p>提供球场或房间预订、场馆日历、排赛条件和队伍偏好。</p>
-    <a href="https://www.spawtz.com/Products/index.html" aria-label="Spawtz · 订场和排赛的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">名单／签到</span><details>
-    <summary><span class="feature-title">名单／签到</span><span class="badge docs">文档</span></summary>
-    <p>支持队伍名单及出席意向，球员签到另有独立产品。</p>
-    <a href="https://www.spawtz.com/Products" aria-label="Spawtz · 名单／签到的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">通知</span><details>
-    <summary><span class="feature-title">短信与聊天</span><span class="badge docs">文档</span></summary>
-    <p>网站支持邮件和短信，移动扩展可用推送、团队聊天和提醒。</p>
-    <a href="https://app.spawtz.com.au/" aria-label="Spawtz · 短信与聊天的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">收款／退款</span><details>
-    <summary><span class="feature-title">收款与账单</span><span class="badge docs">文档</span></summary>
-    <p>支持支付网关、队费、财务账单和欠款状态。退款细节待核实。</p>
-    <a href="https://www.spawtz.com/Products/index.html" aria-label="Spawtz · 收款与账单的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td>
+      <td class="sport"><span>社交躲避球</span><small>Dodgeball Sydney</small></td><td><span class="mobile-label" aria-hidden="true">场次／场地</span><details data-evidence="docs"><summary><span class="feature-title">网上预订球场</span><span class="badge docs">文档</span></summary><p class="claim">官方说明访客可以在线订场，场馆可查看日历。</p><p class="evidence-guide"><strong>原页位置</strong>产品说明「Take Court, Pitch or Room Bookings Online」段。</p><a href="https://www.spawtz.com/Products/index.html#:~:text=Take%20Court%2C%20Pitch%20or%20Room%20Bookings%20Online" aria-label="Spawtz · 网上预订球场的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">名单／签到</span><details data-evidence="docs"><summary><span class="feature-title">阵容和出勤</span><span class="badge docs">文档</span></summary><p class="claim">Spawtz 移动扩展的说明包括阵容与出勤管理。</p><p class="evidence-guide"><strong>原页位置</strong>「Team Management」段的 lineup、attendance。</p><a href="https://app.spawtz.com.au/#:~:text=manage%20lineups%2C%20track%20attendance" aria-label="Spawtz · 阵容和出勤的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">通知</span><details data-evidence="docs"><summary><span class="feature-title">App 推送和公告</span><span class="badge docs">文档</span></summary><p class="claim">移动端可用信息流和推送发消息与比赛提醒。</p><p class="evidence-guide"><strong>原页位置</strong>「Instant Communication」段。</p><a href="https://app.spawtz.com.au/#:~:text=Instant%20Communication" aria-label="Spawtz · App 推送和公告的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">收款／退款</span><details data-evidence="docs"><summary><span class="feature-title">支付网关和欠款账单</span><span class="badge docs">文档</span></summary><p class="claim">支持线上支付网关，并可展示球员或球队所欠款项。</p><p class="evidence-guide"><strong>原页位置</strong>「Accept Payments Online」和「View Team and Player Financial Statements」。</p><a href="https://www.spawtz.com/Products/index.html#:~:text=View%20Team%20and%20Player%20Financial%20Statements" aria-label="Spawtz · 支付网关和欠款账单的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td>
     </tr>
 <tr data-platform="3">
       <th scope="row"><span>NSW 躲避球联赛</span></th>
-      <td class="sport"><span>竞技躲避球</span><small>NSW 州联赛官网</small></td><td><span class="mobile-label" aria-hidden="true">场次／场地</span><details>
-    <summary><span class="feature-title">日期场号</span><span class="badge live">实页</span></summary>
-    <p>历史赛季可见比赛日期、开球时间和场号。</p>
-    <a href="https://www.nswdodgeball.org/seasons/2026" aria-label="NSW 躲避球联赛 · 日期场号的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">名单／签到</span><span class="unknown">待核实</span></td><td><span class="mobile-label" aria-hidden="true">通知</span><details>
-    <summary><span class="feature-title">变更公告</span><span class="badge live">实页</span></summary>
-    <p>公告集中发布赛事、场地变更和球员通知。</p>
-    <a href="https://www.nswdodgeball.org/announcements" aria-label="NSW 躲避球联赛 · 变更公告的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">收款／退款</span><span class="unknown">待核实</span></td>
+      <td class="sport"><span>竞技躲避球</span><small>NSW 州联赛官网</small></td><td><span class="mobile-label" aria-hidden="true">场次／场地</span><details data-evidence="live"><summary><span class="feature-title">比赛日期、时间和场号</span><span class="badge live">实页</span></summary><p class="claim">2026 赛季归档公开决赛各场的开球时间和场号。</p><p class="evidence-guide"><strong>原页位置</strong>在 Finals 视图看场次卡上的时间和 Court；手机可点具体比赛。</p><a href="https://www.nswdodgeball.org/seasons/2026#:~:text=15%20Aug%2C%201%3A30%20pm%20AEST" aria-label="NSW 躲避球联赛 · 比赛日期、时间和场号的核查依据" target="_blank" rel="noopener noreferrer">打开原界面 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">名单／签到</span><details data-evidence="pending"><summary><span class="feature-title">签到和名单</span><span class="badge pending">待核实</span></summary><p class="claim">公开页不足以确认现场签到或名单导出。</p></details></td><td><span class="mobile-label" aria-hidden="true">通知</span><details data-evidence="live"><summary><span class="feature-title">公开联赛通知</span><span class="badge live">实页</span></summary><p class="claim">州联赛通过公告页公布赛季资料和报名开放。</p><p class="evidence-guide"><strong>原页位置</strong>「League notices」下的赛季资料包和报名通知。</p><a href="https://www.nswdodgeball.org/announcements#:~:text=Registrations%20are%20now%20open" aria-label="NSW 躲避球联赛 · 公开联赛通知的核查依据" target="_blank" rel="noopener noreferrer">打开原界面 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">收款／退款</span><details data-evidence="pending"><summary><span class="feature-title">收款和退款</span><span class="badge pending">待核实</span></summary><p class="claim">公开报名页不足以验证站内支付及退款流程。</p></details></td>
     </tr>
 <tr data-platform="4">
       <th scope="row"><span>revSPORT</span></th>
-      <td class="sport"><span>地板球、气排球</span><small>Floorball NSW、Volleyball NSW</small></td><td><span class="mobile-label" aria-hidden="true">场次／场地</span><details>
-    <summary><span class="feature-title">活动训练订场</span><span class="badge docs">文档</span></summary>
-    <p>活动、训练、课程、场地和资产预订。</p>
-    <a href="https://www.revolutionise.com.au/platform-features/" aria-label="revSPORT · 活动训练订场的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">名单／签到</span><details>
-    <summary><span class="feature-title">出勤与排班</span><span class="badge docs">文档</span></summary>
-    <p>有名单和出勤，可给裁判或志愿者安排任务。</p>
-    <a href="https://www.volleyballnsw.com.au/club-toolkit/revolutionisesport" aria-label="revSPORT · 出勤与排班的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">通知</span><details>
-    <summary><span class="feature-title">邮件与短信</span><span class="badge docs">文档</span></summary>
-    <p>支持按会员分类发邮件和短信。另有活动及站点新闻。</p>
-    <a href="https://www.revolutionise.com.au/platform-features/" aria-label="revSPORT · 邮件与短信的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">收款／退款</span><details>
-    <summary><span class="feature-title">发票和对账</span><span class="badge docs">文档</span></summary>
-    <p>支持收费、开票、付款计划和对账，实际配置待核实。</p>
-    <a href="https://www.revolutionise.com.au/platform-features/" aria-label="revSPORT · 发票和对账的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td>
+      <td class="sport"><span>地板球、气排球</span><small>Floorball NSW、Volleyball NSW</small></td><td><span class="mobile-label" aria-hidden="true">场次／场地</span><details data-evidence="docs"><summary><span class="feature-title">场地与资产预订</span><span class="badge docs">文档</span></summary><p class="claim">官方展示场地和资产预订模块。</p><p class="evidence-guide"><strong>原页位置</strong>「asset &amp; venue bookings」段。</p><a href="https://www.revolutionise.com.au/platform-features/#asset-and-venue-bookings" aria-label="revSPORT · 场地与资产预订的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">名单／签到</span><details data-evidence="docs"><summary><span class="feature-title">签到和出勤名单</span><span class="badge docs">文档</span></summary><p class="claim">产品能扫描活动参与者代码、跟踪出勤及导出名单。</p><p class="evidence-guide"><strong>原页位置</strong>「events」段中扫码确认到场和「Track event attendance」。</p><a href="https://www.revolutionise.com.au/platform-features/#events" aria-label="revSPORT · 签到和出勤名单的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">通知</span><details data-evidence="docs"><summary><span class="feature-title">批量邮件和短信</span><span class="badge docs">文档</span></summary><p class="claim">产品支持面向会员的批量邮件和短信。</p><p class="evidence-guide"><strong>原页位置</strong>「communications」下的批量发送功能。</p><a href="https://www.revolutionise.com.au/platform-features/#communications" aria-label="revSPORT · 批量邮件和短信的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">收款／退款</span><details data-evidence="docs"><summary><span class="feature-title">发票、付款计划和对账</span><span class="badge docs">文档</span></summary><p class="claim">产品有自动开票、付款计划及自动对账能力。</p><p class="evidence-guide"><strong>原页位置</strong>「finances」下的开票段、「Set up payment plans」「Auto-reconciliation capabilities」。</p><a href="https://www.revolutionise.com.au/platform-features/#finances" aria-label="revSPORT · 发票、付款计划和对账的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td>
     </tr>
 <tr data-platform="5">
       <th scope="row"><span>Ultimate Central</span></th>
-      <td class="sport"><span>团队飞盘</span><small>NSW Ultimate</small></td><td><span class="mobile-label" aria-hidden="true">场次／场地</span><details>
-    <summary><span class="feature-title">场地与训练</span><span class="badge docs">文档</span></summary>
-    <p>支持场地可用性和队伍练习排程。</p>
-    <a href="https://help.ultimatecentral.com/support/solutions/folders/4000002514" aria-label="Ultimate Central · 场地与训练的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">名单／签到</span><details>
-    <summary><span class="feature-title">队伍与出勤</span><span class="badge docs">文档</span></summary>
-    <p>有常设名单、赛事名单、导入、出勤及队伍角色。</p>
-    <a href="https://help.ultimatecentral.com/support/solutions/folders/4000002550" aria-label="Ultimate Central · 队伍与出勤的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">通知</span><details>
-    <summary><span class="feature-title">邮件列表</span><span class="badge docs">文档</span></summary>
-    <p>有事务邮件、邮件列表、通知和 Mailchimp 相关配置。</p>
-    <a href="https://help.ultimatecentral.com/support/solutions" aria-label="Ultimate Central · 邮件列表的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">收款／退款</span><details>
-    <summary><span class="feature-title">收款及优惠</span><span class="badge docs">文档</span></summary>
-    <p>有支付、优惠码、退款与对账交易设置。</p>
-    <a href="https://help.ultimatecentral.com/support/solutions/folders/4000002512" aria-label="Ultimate Central · 收款及优惠的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td>
+      <td class="sport"><span>团队飞盘</span><small>NSW Ultimate</small></td><td><span class="mobile-label" aria-hidden="true">场次／场地</span><details data-evidence="docs"><summary><span class="feature-title">队伍训练排程</span><span class="badge docs">文档</span></summary><p class="claim">官方提供给队伍安排练习的操作说明。</p><p class="evidence-guide"><strong>原页位置</strong>「Practice Scheduling」中的队伍操作步骤。</p><a href="https://help.ultimatecentral.com/support/solutions/articles/4000166968-practice-scheduling" aria-label="Ultimate Central · 队伍训练排程的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">名单／签到</span><details data-evidence="docs"><summary><span class="feature-title">跟踪队伍出勤</span><span class="badge docs">文档</span></summary><p class="claim">队伍可记录和查看队员出勤。</p><p class="evidence-guide"><strong>原页位置</strong>「How Does Attendance Tracking Work?」正文。</p><a href="https://help.ultimatecentral.com/support/solutions/articles/4000025058-how-does-attendance-tracking-work-" aria-label="Ultimate Central · 跟踪队伍出勤的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">通知</span><details data-evidence="docs"><summary><span class="feature-title">邮件列表</span><span class="badge docs">文档</span></summary><p class="claim">管理员可以建立邮件列表向指定受众发信。</p><p class="evidence-guide"><strong>原页位置</strong>后台帮助「Mailing Lists」的列表管理步骤。</p><a href="https://help.ultimatecentral.com/support/solutions/articles/166365-mailing-lists" aria-label="Ultimate Central · 邮件列表的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">收款／退款</span><details data-evidence="docs"><summary><span class="feature-title">后台退款</span><span class="badge docs">文档</span></summary><p class="claim">管理员有处理退款的操作流程。</p><p class="evidence-guide"><strong>原页位置</strong>官方「Refunds」说明。</p><a href="https://help.ultimatecentral.com/support/solutions/articles/4000115064-refunds" aria-label="Ultimate Central · 后台退款的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td>
     </tr>
 <tr data-platform="6">
       <th scope="row"><span>UDisc</span></th>
-      <td class="sport"><span>飞盘高尔夫</span><small>Sydney Disc Golf</small></td><td><span class="mobile-label" aria-hidden="true">场次／场地</span><details>
-    <summary><span class="feature-title">复制与重复</span><span class="badge docs">文档</span></summary>
-    <p>可建单次或重复场次，设置多轮、多个组别或轮换场地。</p>
-    <a href="https://help.udisc.com/en/collections/11612373-for-organizers" aria-label="UDisc · 复制与重复的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">名单／签到</span><details>
-    <summary><span class="feature-title">自助签到</span><span class="badge docs">文档</span></summary>
-    <p>支持自助签到、手工添加参赛人或队伍及编组。</p>
-    <a href="https://help.udisc.com/en/collections/11612373-for-organizers" aria-label="UDisc · 自助签到的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">通知</span><details>
-    <summary><span class="feature-title">参赛人沟通</span><span class="badge docs">文档</span></summary>
-    <p>官方文档确认有球员通知或沟通功能。</p>
-    <a href="https://help.udisc.com/en/articles/10705417-udisc-leagues-events-what-you-can-do" aria-label="UDisc · 参赛人沟通的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">收款／退款</span><details>
-    <summary><span class="feature-title">站外收退款</span><span class="badge limit">限制</span></summary>
-    <p>官方明确 UDisc 只列报名费用，赛事收费和退款由组织者在站外处理。</p>
-    <a href="https://help.udisc.com/en/articles/10705404-how-to-set-up-registration-for-your-league-or-event" aria-label="UDisc · 站外收退款的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td>
+      <td class="sport"><span>飞盘高尔夫</span><small>Sydney Disc Golf</small></td><td><span class="mobile-label" aria-hidden="true">场次／场地</span><details data-evidence="docs"><summary><span class="feature-title">重复或复制场次</span><span class="badge docs">文档</span></summary><p class="claim">新建联赛活动时，可用支持的模板生成重复场次或复制既有活动。</p><p class="evidence-guide"><strong>原页位置</strong>「Using recurrence (Casual or Formal templates)」与「Duplicating an existing event」。</p><a href="https://help.udisc.com/en/articles/10705416-creating-a-udisc-league-event#:~:text=Using%20recurrence" aria-label="UDisc · 重复或复制场次的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">名单／签到</span><details data-evidence="docs"><summary><span class="feature-title">球员自助签到</span><span class="badge docs">文档</span></summary><p class="claim">组织者可允许参与者在 UDisc 签到。</p><p class="evidence-guide"><strong>原页位置</strong>「How to allow check in for your UDisc league or event」中的设置。</p><a href="https://help.udisc.com/en/articles/10705420-how-to-allow-check-in-for-your-udisc-league-or-event" aria-label="UDisc · 球员自助签到的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">通知</span><details data-evidence="docs"><summary><span class="feature-title">面向球员发消息</span><span class="badge docs">文档</span></summary><p class="claim">组织者可用推送、邮件公告或赛事更新通知球员。</p><p class="evidence-guide"><strong>原页位置</strong>「Player communications」段，或打开其链接查看步骤。</p><a href="https://help.udisc.com/en/articles/10705417-udisc-leagues-events-what-you-can-do#:~:text=Player%20communications" aria-label="UDisc · 面向球员发消息的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">收款／退款</span><details data-evidence="limit"><summary><span class="feature-title">报名费需站外收退</span><span class="badge limit">限制</span></summary><p class="claim">UDisc 报名价格字段只展示金额，报名收费和退款由组织者另行处理。</p><p class="evidence-guide"><strong>原页位置</strong>「Turn on registration」末尾的支付说明。</p><a href="https://help.udisc.com/en/articles/10705404-how-to-set-up-registration-for-your-league-or-event#:~:text=The%20Registration%20cost%20field%20is%20informational%20only" aria-label="UDisc · 报名费需站外收退的核查依据" target="_blank" rel="noopener noreferrer">打开限制说明 <span aria-hidden="true">↗</span></a></details></td>
     </tr>
 <tr data-platform="7">
       <th scope="row"><span>PlayHQ</span></th>
-      <td class="sport"><span>多项目体育赛事</span><small>澳洲通用平台对照</small></td><td><span class="mobile-label" aria-hidden="true">场次／场地</span><details>
-    <summary><span class="feature-title">场馆与赛程</span><span class="badge docs">文档</span></summary>
-    <p>可配置赛季、分组、队伍、赛程和场地。</p>
-    <a href="https://support.playhq.com/hc/en-us/articles/23953196535452-Getting-Started-Setting-up-Competitions-Fixtures-in-PlayHQ" aria-label="PlayHQ · 场馆与赛程的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">名单／签到</span><details>
-    <summary><span class="feature-title">名单与阵容</span><span class="badge docs">文档</span></summary>
-    <p>管理名单、阵容和比赛日权限。日常球局签到待核实。</p>
-    <a href="https://support.playhq.com/hc/en-us/articles/23953196535452-Getting-Started-Setting-up-Competitions-Fixtures-in-PlayHQ" aria-label="PlayHQ · 名单与阵容的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">通知</span><details>
-    <summary><span class="feature-title">推送与公告</span><span class="badge docs">文档</span></summary>
-    <p>支持面向特定群体发公告，部分项目有 App 推送。</p>
-    <a href="https://support.playhq.com/hc/en-us/articles/23970568026908-Overview-of-the-PlayHQ-Admin-Portal-menu-and-navigation" aria-label="PlayHQ · 推送与公告的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">收款／退款</span><details>
-    <summary><span class="feature-title">收款与退款</span><span class="badge docs">文档</span></summary>
-    <p>支持活动和队伍付费、代金券，管理员可处理退款。</p>
-    <a href="https://support.playhq.com/hc/en-us/articles/27865097967260-Reviewing-and-actioning-participant-refund-requests" aria-label="PlayHQ · 收款与退款的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td>
+      <td class="sport"><span>多项目体育赛事</span><small>澳洲通用平台对照</small></td><td><span class="mobile-label" aria-hidden="true">场次／场地</span><details data-evidence="docs"><summary><span class="feature-title">场馆与赛程设定</span><span class="badge docs">文档</span></summary><p class="claim">组织者可配置竞赛、组别、队伍和赛程等。</p><p class="evidence-guide"><strong>原页位置</strong>「Getting Started: Setting up Competitions &amp; Fixtures in PlayHQ」中比赛设置和赛程步骤。</p><a href="https://support.playhq.com/hc/en-us/articles/23953196535452-Getting-Started-Setting-up-Competitions-Fixtures-in-PlayHQ" aria-label="PlayHQ · 场馆与赛程设定的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">名单／签到</span><details data-evidence="docs"><summary><span class="feature-title">生成比赛名单</span><span class="badge docs">文档</span></summary><p class="claim">比赛管理支持生成及打印比赛名单。</p><p class="evidence-guide"><strong>原页位置</strong>官方「Generate and print team sheets for games」。此处核实比赛名单。</p><a href="https://support.playhq.com/hc/en-us/articles/23944316746012-Generate-and-print-team-sheets-for-games" aria-label="PlayHQ · 生成比赛名单的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">通知</span><details data-evidence="docs"><summary><span class="feature-title">邮件和站内帖子</span><span class="badge docs">文档</span></summary><p class="claim">管理员可用 Email 和 Posts 与参与者沟通。</p><p class="evidence-guide"><strong>原页位置</strong>「Communicating with participants via Email and Posts」。</p><a href="https://support.playhq.com/hc/en-us/articles/23945032036764-Communicating-with-participants-via-Email-and-Posts" aria-label="PlayHQ · 邮件和站内帖子的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">收款／退款</span><details data-evidence="docs"><summary><span class="feature-title">审批报名退款</span><span class="badge docs">文档</span></summary><p class="claim">管理员能查看并处理参与者退款申请。</p><p class="evidence-guide"><strong>原页位置</strong>「Reviewing and actioning participant refund requests」的审核步骤。</p><a href="https://support.playhq.com/hc/en-us/articles/27865097967260-Reviewing-and-actioning-participant-refund-requests" aria-label="PlayHQ · 审批报名退款的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td>
     </tr>
 <tr data-platform="8">
       <th scope="row"><span>Member Jungle</span></th>
-      <td class="sport"><span>匹克球</span><small>Avalon Beach 官网与会员</small></td><td><span class="mobile-label" aria-hidden="true">场次／场地</span><details>
-    <summary><span class="feature-title">重复活动</span><span class="badge docs">文档</span></summary>
-    <p>支持重复活动、日期和票务设置。竞技场馆排程尚待核实。</p>
-    <a href="https://support.memberjungle.com/events-module" aria-label="Member Jungle · 重复活动的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">名单／签到</span><details>
-    <summary><span class="feature-title">扫码签到</span><span class="badge docs">文档</span></summary>
-    <p>支持管理活动参加者，通过移动端扫描并标记到场。</p>
-    <a href="https://support.memberjungle.com/scanning-a-members-barcode" aria-label="Member Jungle · 扫码签到的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">通知</span><details>
-    <summary><span class="feature-title">邮件与推送</span><span class="badge docs">文档</span></summary>
-    <p>支持消息、邮件和推送，短信与额度依套餐。</p>
-    <a href="https://api.memberjungle.com/pricing" aria-label="Member Jungle · 邮件与推送的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">收款／退款</span><details>
-    <summary><span class="feature-title">会员缴费／票款</span><span class="badge docs">文档</span></summary>
-    <p>提供会员缴费、票务订单和线上商店。退款模式待核实。</p>
-    <a href="https://api.memberjungle.com/pricing" aria-label="Member Jungle · 会员缴费／票款的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td>
+      <td class="sport"><span>匹克球</span><small>Avalon Beach 官网与会员</small></td><td><span class="mobile-label" aria-hidden="true">场次／场地</span><details data-evidence="docs"><summary><span class="feature-title">设置重复活动</span><span class="badge docs">文档</span></summary><p class="claim">组织者可创建重复活动。</p><p class="evidence-guide"><strong>原页位置</strong>官方「Recurring Event」的日期和重复设置步骤。</p><a href="https://support.memberjungle.com/recurring-events" aria-label="Member Jungle · 设置重复活动的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">名单／签到</span><details data-evidence="docs"><summary><span class="feature-title">移动 App 扫码签到</span><span class="badge docs">文档</span></summary><p class="claim">管理员可用 App 扫描会员条码，记为某场活动到场。</p><p class="evidence-guide"><strong>原页位置</strong>「How Does Event Attendance Scanning Work?」及选活动后点 Scan 的步骤。</p><a href="https://support.memberjungle.com/scanning-a-members-barcode#:~:text=How%20Does%20Event%20Attendance%20Scanning%20Work" aria-label="Member Jungle · 移动 App 扫码签到的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">通知</span><details data-evidence="docs"><summary><span class="feature-title">发送 App 推送</span><span class="badge docs">文档</span></summary><p class="claim">官网有向会员发 App 推送的操作。</p><p class="evidence-guide"><strong>原页位置</strong>「Send App Push Notifications」的发送与选受众操作。</p><a href="https://support.memberjungle.com/send-app-push-notifications" aria-label="Member Jungle · 发送 App 推送的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">收款／退款</span><details data-evidence="docs"><summary><span class="feature-title">活动报名在线收款</span><span class="badge docs">文档</span></summary><p class="claim">创建门票前可设置在线登记及付款。</p><p class="evidence-guide"><strong>原页位置</strong>「How to Add a Ticketed Event」中「Accept Online Payments」开关。</p><a href="https://support.memberjungle.com/selling-event-tickets#:~:text=Accept%20Online%20Payments" aria-label="Member Jungle · 活动报名在线收款的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td>
     </tr></tbody>
     </table>
   </section>
@@ -451,167 +205,39 @@
       <colgroup><col class="platform-col"><col class="sport-col"><col span="4" class="feature-col"></colgroup>
       <thead><tr><th scope="col">平台</th><th scope="col">运动项目／案例</th><th scope="col">队伍／排赛</th><th scope="col">计分／赛果</th><th scope="col">网站／App</th><th scope="col">报表／集成</th></tr></thead><tbody><tr data-platform="0">
       <th scope="row"><span>ClubNTeam</span></th>
-      <td class="sport"><span>气排球</span><small>悉尼及墨尔本</small></td><td><span class="mobile-label" aria-hidden="true">队伍／排赛</span><details>
-    <summary><span class="feature-title">分组场号</span><span class="badge live">实页</span></summary>
-    <p>赛事公开分组、场号、轮次和轮空。自动排赛和后台录入尚待核实。</p>
-    <a href="https://www.clubnteam.com/sydney/competitions/fa390b17-62bc-44db-8628-a48d4332f005" aria-label="ClubNTeam · 分组场号的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">计分／赛果</span><details>
-    <summary><span class="feature-title">每局比分</span><span class="badge live">实页</span></summary>
-    <p>公开有比分、积分、胜负比和得失分比，个别场次有比赛进程入口。</p>
-    <a href="https://www.clubnteam.com/sydney/competitions/fa390b17-62bc-44db-8628-a48d4332f005" aria-label="ClubNTeam · 每局比分的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">网站／App</span><details>
-    <summary><span class="feature-title">俱乐部主页</span><span class="badge live">实页</span></summary>
-    <p>俱乐部有独立子域、分享、简介、加入指引及活动和赛事列表。</p>
-    <a href="https://miaomiao.clubnteam.com/" aria-label="ClubNTeam · 俱乐部主页的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">报表／集成</span><span class="unknown">待核实</span></td>
+      <td class="sport"><span>气排球</span><small>悉尼及墨尔本</small></td><td><span class="mobile-label" aria-hidden="true">队伍／排赛</span><details data-evidence="live"><summary><span class="feature-title">分组赛程与场号</span><span class="badge live">实页</span></summary><p class="claim">样本比赛公布组别、轮次和用场。</p><p class="evidence-guide"><strong>原页位置</strong>向下看「虎王组 (Court 1 &amp; Court 2)」和「轮次 1」。</p><a href="https://www.clubnteam.com/sydney/competitions/fa390b17-62bc-44db-8628-a48d4332f005" aria-label="ClubNTeam · 分组赛程与场号的核查依据" target="_blank" rel="noopener noreferrer">打开原界面 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">计分／赛果</span><details data-evidence="live"><summary><span class="feature-title">展示逐局比分</span><span class="badge live">实页</span></summary><p class="claim">样本赛事逐场列出每局比分。后台录入方式待核实。</p><p class="evidence-guide"><strong>原页位置</strong>「轮次 1」的对阵卡下查找「Sets: 21-12, 21-19」。</p><a href="https://www.clubnteam.com/sydney/competitions/fa390b17-62bc-44db-8628-a48d4332f005" aria-label="ClubNTeam · 展示逐局比分的核查依据" target="_blank" rel="noopener noreferrer">打开原界面 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">网站／App</span><details data-evidence="live"><summary><span class="feature-title">独立俱乐部主页</span><span class="badge live">实页</span></summary><p class="claim">喵喵国际的独立子域上有加入指引及活动列表。</p><p class="evidence-guide"><strong>原页位置</strong>首页按钮「如何加入俱乐部」及「活动场次」。</p><a href="https://miaomiao.clubnteam.com/" aria-label="ClubNTeam · 独立俱乐部主页的核查依据" target="_blank" rel="noopener noreferrer">打开原界面 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">报表／集成</span><details data-evidence="pending"><summary><span class="feature-title">报表和接口</span><span class="badge pending">待核实</span></summary><p class="claim">公开页面不足以判断管理员可否导出或接入其他系统。</p></details></td>
     </tr>
 <tr data-platform="1">
       <th scope="row"><span>OpenSports</span></th>
-      <td class="sport"><span>匹克球</span><small>Avalon Beach 球局预订</small></td><td><span class="mobile-label" aria-hidden="true">队伍／排赛</span><details>
-    <summary><span class="feature-title">联赛排赛</span><span class="badge docs">文档</span></summary>
-    <p>支持整队及个人报名、分组、名单、赛程和工作人员，适用性随套餐。</p>
-    <a href="https://opensports.net/pricing" aria-label="OpenSports · 联赛排赛的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">计分／赛果</span><details>
-    <summary><span class="feature-title">比赛计分</span><span class="badge docs">文档</span></summary>
-    <p>赛事有比赛比分、排名及比赛日管理。</p>
-    <a href="https://opensports.net/help" aria-label="OpenSports · 比赛计分的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">网站／App</span><details>
-    <summary><span class="feature-title">网站／App</span><span class="badge docs">文档</span></summary>
-    <p>网页版和移动端配合，部分套餐有品牌或商业集成。</p>
-    <a href="https://opensports.net/pricing" aria-label="OpenSports · 网站／App的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">报表／集成</span><details>
-    <summary><span class="feature-title">出勤与财务</span><span class="badge docs">文档</span></summary>
-    <p>可查出勤、收入、退款、赛事报名或交易等报告。</p>
-    <a href="https://opensports.net/blog/reports-how-to-view-a-breakdown-of-revenue-generates-from-events-leagues-and-tournaments" aria-label="OpenSports · 出勤与财务的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td>
+      <td class="sport"><span>匹克球</span><small>Avalon Beach 球局预订</small></td><td><span class="mobile-label" aria-hidden="true">队伍／排赛</span><details data-evidence="docs"><summary><span class="feature-title">联赛配置及赛程</span><span class="badge docs">文档</span></summary><p class="claim">联赛有报名、建队和赛程管理流程。</p><p class="evidence-guide"><strong>原页位置</strong>「Getting started with OpenSports Leagues」的联赛设置及赛程部分。</p><a href="https://opensports.net/blog/getting-started-with-opensports-leagues" aria-label="OpenSports · 联赛配置及赛程的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">计分／赛果</span><details data-evidence="docs"><summary><span class="feature-title">赛后录入比分</span><span class="badge docs">文档</span></summary><p class="claim">管理员可以给联赛或锦标赛中的比赛录入结果。</p><p class="evidence-guide"><strong>原页位置</strong>官方「How to enter scores after a match」演示所选比赛的记分界面。</p><a href="https://opensports.net/blog/how-to-input-scores-for-a-league-or-tournament-game-on-opensports" aria-label="OpenSports · 赛后录入比分的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">网站／App</span><details data-evidence="docs"><summary><span class="feature-title">App 查看赛程和排名</span><span class="badge docs">文档</span></summary><p class="claim">App 可以查自己的队伍、赛程及排名。</p><p class="evidence-guide"><strong>原页位置</strong>官方 App 指南「How to find your team / schedule / standings」。</p><a href="https://opensports.net/blog/how-to-find-your-teamschedule-standings-on-the-opensports-app?categoryID=14" aria-label="OpenSports · App 查看赛程和排名的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">报表／集成</span><details data-evidence="docs"><summary><span class="feature-title">群组收入报表</span><span class="badge docs">文档</span></summary><p class="claim">群组报表汇总活动和赛事收支，可按项目筛查收入。</p><p class="evidence-guide"><strong>原页位置</strong>官方「How to create custom OpenSports group reports」的报表设置例子。</p><a href="https://opensports.net/blog/reports-how-to-view-a-breakdown-of-revenue-generates-from-events-leagues-and-tournaments?categoryID=17" aria-label="OpenSports · 群组收入报表的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td>
     </tr>
 <tr data-platform="2">
       <th scope="row"><span>Spawtz</span></th>
-      <td class="sport"><span>社交躲避球</span><small>Dodgeball Sydney</small></td><td><span class="mobile-label" aria-hidden="true">队伍／排赛</span><details>
-    <summary><span class="feature-title">生成赛程</span><span class="badge docs">文档</span></summary>
-    <p>支持生成与调整联赛赛程、场地及裁判安排。</p>
-    <a href="https://www.spawtz.com/Products/index.html" aria-label="Spawtz · 生成赛程的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">计分／赛果</span><details>
-    <summary><span class="feature-title">比分积分</span><span class="badge docs">文档</span></summary>
-    <p>发布比赛结果、积分榜和赛程。移动端可展示统计。</p>
-    <a href="https://app.spawtz.com.au/" aria-label="Spawtz · 比分积分的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">网站／App</span><details>
-    <summary><span class="feature-title">品牌 App</span><span class="badge docs">文档</span></summary>
-    <p>可选品牌 App、白标或定制，功能依方案。</p>
-    <a href="https://app.spawtz.com.au/" aria-label="Spawtz · 品牌 App的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">报表／集成</span><details>
-    <summary><span class="feature-title">Excel 报表</span><span class="badge docs">文档</span></summary>
-    <p>可导出收入、报名场次数、裁判和签入表等。</p>
-    <a href="https://www.spawtz.com/Products/index.html" aria-label="Spawtz · Excel 报表的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td>
+      <td class="sport"><span>社交躲避球</span><small>Dodgeball Sydney</small></td><td><span class="mobile-label" aria-hidden="true">队伍／排赛</span><details data-evidence="docs"><summary><span class="feature-title">生成联赛赛程</span><span class="badge docs">文档</span></summary><p class="claim">有赛程生成条件，系统可生成赛程。</p><p class="evidence-guide"><strong>原页位置</strong>「Fixture Generation Conditions」和「Generate Fixtures」。</p><a href="https://www.spawtz.com/Products/index.html#:~:text=Generate%20Fixtures" aria-label="Spawtz · 生成联赛赛程的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">计分／赛果</span><details data-evidence="docs"><summary><span class="feature-title">赛果和即时排名</span><span class="badge docs">文档</span></summary><p class="claim">移动端产品可展示即时赛果和排名。</p><p class="evidence-guide"><strong>原页位置</strong>「Fixtures and Results」段。</p><a href="https://app.spawtz.com.au/#:~:text=Fixtures%20and%20Results" aria-label="Spawtz · 赛果和即时排名的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">网站／App</span><details data-evidence="docs"><summary><span class="feature-title">白标或定制 App</span><span class="badge docs">文档</span></summary><p class="claim">Spawtz 将白标和定制 App 列为独立方案。</p><p class="evidence-guide"><strong>原页位置</strong>「Spawtz powered White Label App」「Spawtz powered Custom App」。</p><a href="https://app.spawtz.com.au/#:~:text=Spawtz%20powered%20White%20Label%20App" aria-label="Spawtz · 白标或定制 App的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">报表／集成</span><details data-evidence="docs"><summary><span class="feature-title">Excel 导出</span><span class="badge docs">文档</span></summary><p class="claim">收入、登记数、场次数等报告可导出 Excel。</p><p class="evidence-guide"><strong>原页位置</strong>「In Depth Reporting」段落结尾的导出说明。</p><a href="https://www.spawtz.com/Products/index.html#:~:text=In%20Depth%20Reporting" aria-label="Spawtz · Excel 导出的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td>
     </tr>
 <tr data-platform="3">
       <th scope="row"><span>NSW 躲避球联赛</span></th>
-      <td class="sport"><span>竞技躲避球</span><small>NSW 州联赛官网</small></td><td><span class="mobile-label" aria-hidden="true">队伍／排赛</span><details>
-    <summary><span class="feature-title">赛季与决赛</span><span class="badge live">实页</span></summary>
-    <p>归档展示决赛对阵和场次。后台排赛仍待核实。</p>
-    <a href="https://www.nswdodgeball.org/seasons/2026" aria-label="NSW 躲避球联赛 · 赛季与决赛的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">计分／赛果</span><details>
-    <summary><span class="feature-title">赛果积分</span><span class="badge live">实页</span></summary>
-    <p>历史比赛有比分、积分榜和赛果。</p>
-    <a href="https://www.nswdodgeball.org/seasons/2026" aria-label="NSW 躲避球联赛 · 赛果积分的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">网站／App</span><details>
-    <summary><span class="feature-title">州赛官网</span><span class="badge live">实页</span></summary>
-    <p>公开官网包括报名、赛果、公告以及学校项目入口。</p>
-    <a href="https://www.nswdodgeball.org/" aria-label="NSW 躲避球联赛 · 州赛官网的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">报表／集成</span><span class="unknown">待核实</span></td>
+      <td class="sport"><span>竞技躲避球</span><small>NSW 州联赛官网</small></td><td><span class="mobile-label" aria-hidden="true">队伍／排赛</span><details data-evidence="live"><summary><span class="feature-title">决赛对阵</span><span class="badge live">实页</span></summary><p class="claim">历史赛季页展示决赛签表及同一组别的各轮对阵。</p><p class="evidence-guide"><strong>原页位置</strong>2026 赛季页的 Finals 及 Quarter finals、Semi finals 和 Grand final。</p><a href="https://www.nswdodgeball.org/seasons/2026" aria-label="NSW 躲避球联赛 · 决赛对阵的核查依据" target="_blank" rel="noopener noreferrer">打开原界面 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">计分／赛果</span><details data-evidence="live"><summary><span class="feature-title">公开逐场结果</span><span class="badge live">实页</span></summary><p class="claim">2026 赛季页决赛签表公开已进行场次的比分。</p><p class="evidence-guide"><strong>原页位置</strong>例如 Quarter finals 中 Hoxton Park Hedgehogs 对 Oakhurst Orcas 的比分。</p><a href="https://www.nswdodgeball.org/seasons/2026#:~:text=Hoxton%20Park%20Hedgehogs" aria-label="NSW 躲避球联赛 · 公开逐场结果的核查依据" target="_blank" rel="noopener noreferrer">打开原界面 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">网站／App</span><details data-evidence="live"><summary><span class="feature-title">州联赛官网入口</span><span class="badge live">实页</span></summary><p class="claim">州联赛官网把赛程、决赛、报名和公告统一放在导航。</p><p class="evidence-guide"><strong>原页位置</strong>官方主页的比赛及报名导航。</p><a href="https://www.nswdodgeball.org/" aria-label="NSW 躲避球联赛 · 州联赛官网入口的核查依据" target="_blank" rel="noopener noreferrer">打开原界面 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">报表／集成</span><details data-evidence="pending"><summary><span class="feature-title">数据导出</span><span class="badge pending">待核实</span></summary><p class="claim">对外公开积分榜不足以判断报表导出或 API。</p></details></td>
     </tr>
 <tr data-platform="4">
       <th scope="row"><span>revSPORT</span></th>
-      <td class="sport"><span>地板球、气排球</span><small>Floorball NSW、Volleyball NSW</small></td><td><span class="mobile-label" aria-hidden="true">队伍／排赛</span><details>
-    <summary><span class="feature-title">队伍与排赛</span><span class="badge docs">文档</span></summary>
-    <p>队伍登记、赛程生成或导入、场馆冲突和裁判安排。</p>
-    <a href="https://www.volleyballnsw.com.au/club-toolkit/revolutionisesport" aria-label="revSPORT · 队伍与排赛的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">计分／赛果</span><details>
-    <summary><span class="feature-title">逐局计分</span><span class="badge docs">文档</span></summary>
-    <p>Volleyball NSW 手册介绍可填逐局比分、公布结果和积分榜。</p>
-    <a href="https://www.volleyballnsw.com.au/club-toolkit/revolutionisesport" aria-label="revSPORT · 逐局计分的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">网站／App</span><details>
-    <summary><span class="feature-title">俱乐部网站</span><span class="badge docs">文档</span></summary>
-    <p>有网站、在线商品及治理模块，部分能力需要选配。</p>
-    <a href="https://www.revolutionise.com.au/platform-features/" aria-label="revSPORT · 俱乐部网站的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">报表／集成</span><details>
-    <summary><span class="feature-title">财务与导出</span><span class="badge docs">文档</span></summary>
-    <p>会员、出勤、财务报表和会计系统导出。接口开放范围待核实。</p>
-    <a href="https://www.revolutionise.com.au/platform-features/" aria-label="revSPORT · 财务与导出的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td>
+      <td class="sport"><span>地板球、气排球</span><small>Floorball NSW、Volleyball NSW</small></td><td><span class="mobile-label" aria-hidden="true">队伍／排赛</span><details data-evidence="docs"><summary><span class="feature-title">赛程生成</span><span class="badge docs">文档</span></summary><p class="claim">竞赛模块支持生成赛程，并有日程配置功能。</p><p class="evidence-guide"><strong>原页位置</strong>「competitions」中的「Generate complex fixtures quickly」。</p><a href="https://www.revolutionise.com.au/platform-features/#competitions" aria-label="revSPORT · 赛程生成的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">计分／赛果</span><details data-evidence="case"><summary><span class="feature-title">逐局结果报表</span><span class="badge case">案例</span></summary><p class="claim">Volleyball NSW 的正式比赛报表可核到各局比分及分组排名。</p><p class="evidence-guide"><strong>原页位置</strong>打开 PDF 中的队伍表与 sets 分栏。此证据是公开结果。</p><a href="https://www.volleyballnsw.com.au/reports/sets-pointscore/27754/32165/pool/D#page=1" aria-label="revSPORT · 逐局结果报表的核查依据" target="_blank" rel="noopener noreferrer">打开本地案例 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">网站／App</span><details data-evidence="docs"><summary><span class="feature-title">组织官网</span><span class="badge docs">文档</span></summary><p class="claim">提供可编辑的俱乐部或组织网站。</p><p class="evidence-guide"><strong>原页位置</strong>官方「free website」栏目列出网页内容能力。</p><a href="https://www.revolutionise.com.au/platform-features/#free-website" aria-label="revSPORT · 组织官网的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">报表／集成</span><details data-evidence="docs"><summary><span class="feature-title">财务报表和会计导出</span><span class="badge docs">文档</span></summary><p class="claim">产品声明可生成财务报表，并导出至 MYOB 或 Xero。</p><p class="evidence-guide"><strong>原页位置</strong>「finances」的「Generate informative reports」和会计导出条目。</p><a href="https://www.revolutionise.com.au/platform-features/#:~:text=Export%20to%20MYOB%20or%20Xero" aria-label="revSPORT · 财务报表和会计导出的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td>
     </tr>
 <tr data-platform="5">
       <th scope="row"><span>Ultimate Central</span></th>
-      <td class="sport"><span>团队飞盘</span><small>NSW Ultimate</small></td><td><span class="mobile-label" aria-hidden="true">队伍／排赛</span><details>
-    <summary><span class="feature-title">生成与导入</span><span class="badge docs">文档</span></summary>
-    <p>支持场次 CSV 导入、循环赛、淘汰赛、轮空及队伍自排。</p>
-    <a href="https://help.ultimatecentral.com/support/solutions/folders/4000002514" aria-label="Ultimate Central · 生成与导入的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">计分／赛果</span><details>
-    <summary><span class="feature-title">积分与排名</span><span class="badge docs">文档</span></summary>
-    <p>有积分榜、同分规则、分阶段赛果和排名。</p>
-    <a href="https://help.ultimatecentral.com/support/solutions/folders/4000002514" aria-label="Ultimate Central · 积分与排名的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">网站／App</span><details>
-    <summary><span class="feature-title">网站与队伍页</span><span class="badge docs">文档</span></summary>
-    <p>支持站点、赛事页、队伍页、翻译及站点赞助配置。</p>
-    <a href="https://help.ultimatecentral.com/support/solutions" aria-label="Ultimate Central · 网站与队伍页的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">报表／集成</span><details>
-    <summary><span class="feature-title">开发者 API</span><span class="badge docs">文档</span></summary>
-    <p>官方公开 API 指引并支持部分现有系统对接。</p>
-    <a href="https://help.ultimatecentral.com/support/solutions/articles/4000064797-api-access" aria-label="Ultimate Central · 开发者 API的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td>
+      <td class="sport"><span>团队飞盘</span><small>NSW Ultimate</small></td><td><span class="mobile-label" aria-hidden="true">队伍／排赛</span><details data-evidence="docs"><summary><span class="feature-title">导入赛程</span><span class="badge docs">文档</span></summary><p class="claim">管理员可以通过模板和文件导入赛程。</p><p class="evidence-guide"><strong>原页位置</strong>官方「Uploading a Schedule」的文件要求及上传操作。</p><a href="https://help.ultimatecentral.com/support/solutions/articles/166892-uploading-a-schedule" aria-label="Ultimate Central · 导入赛程的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">计分／赛果</span><details data-evidence="docs"><summary><span class="feature-title">积分榜同分规则</span><span class="badge docs">文档</span></summary><p class="claim">官方说明积分榜排序和同分情况下的规则顺序。</p><p class="evidence-guide"><strong>原页位置</strong>「Standings Order and Tiebreakers」正文。</p><a href="https://help.ultimatecentral.com/support/solutions/articles/155125-standings-order-and-tiebreakers" aria-label="Ultimate Central · 积分榜同分规则的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">网站／App</span><details data-evidence="docs"><summary><span class="feature-title">站点和自定义域名</span><span class="badge docs">文档</span></summary><p class="claim">产品支持组织配置自定义网站域名。</p><p class="evidence-guide"><strong>原页位置</strong>官方「Custom Domain (Website URL) Setup」设置说明。</p><a href="https://help.ultimatecentral.com/support/solutions/articles/4000045276-custom-domain-website-url-setup" aria-label="Ultimate Central · 站点和自定义域名的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">报表／集成</span><details data-evidence="docs"><summary><span class="feature-title">开发者 API</span><span class="badge docs">文档</span></summary><p class="claim">官方发布 API 访问说明，并介绍查询分页。</p><p class="evidence-guide"><strong>原页位置</strong>「API Access」正文和分页问题。</p><a href="https://help.ultimatecentral.com/support/solutions/articles/4000064797-api-access" aria-label="Ultimate Central · 开发者 API的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td>
     </tr>
 <tr data-platform="6">
       <th scope="row"><span>UDisc</span></th>
-      <td class="sport"><span>飞盘高尔夫</span><small>Sydney Disc Golf</small></td><td><span class="mobile-label" aria-hidden="true">队伍／排赛</span><details>
-    <summary><span class="feature-title">分组与多轮</span><span class="badge docs">文档</span></summary>
-    <p>支持分组、队伍、出发时间和不同多轮赛事格式。</p>
-    <a href="https://help.udisc.com/en/collections/11612373-for-organizers" aria-label="UDisc · 分组与多轮的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">计分／赛果</span><details>
-    <summary><span class="feature-title">实时成绩榜</span><span class="badge docs">文档</span></summary>
-    <p>数字计分卡、实时成绩、赛季积分和适用场次的差点。</p>
-    <a href="https://help.udisc.com/en/articles/10705417-udisc-leagues-events-what-you-can-do" aria-label="UDisc · 实时成绩榜的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">网站／App</span><details>
-    <summary><span class="feature-title">网站／App</span><span class="badge docs">文档</span></summary>
-    <p>可在网站和 App 查赛事、参赛和计分。</p>
-    <a href="https://help.udisc.com/en/articles/10705417-udisc-leagues-events-what-you-can-do" aria-label="UDisc · 网站／App的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">报表／集成</span><details>
-    <summary><span class="feature-title">导出赛果</span><span class="badge docs">文档</span></summary>
-    <p>支持成绩导出。链接外部报名页不会自动导入报名人。</p>
-    <a href="https://help.udisc.com/en/articles/10859468-how-can-i-export-results-after-an-event-finishes" aria-label="UDisc · 导出赛果的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td>
+      <td class="sport"><span>飞盘高尔夫</span><small>Sydney Disc Golf</small></td><td><span class="mobile-label" aria-hidden="true">队伍／排赛</span><details data-evidence="docs"><summary><span class="feature-title">多轮比赛</span><span class="badge docs">文档</span></summary><p class="claim">赛事功能支持多轮比赛，可按比赛类型使用不同模板。</p><p class="evidence-guide"><strong>原页位置</strong>「Multi-round events」段，看不同活动模板的说明。</p><a href="https://help.udisc.com/en/articles/10705417-udisc-leagues-events-what-you-can-do#:~:text=Multi%2Dround%20events" aria-label="UDisc · 多轮比赛的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">计分／赛果</span><details data-evidence="docs"><summary><span class="feature-title">App 记分和实时榜</span><span class="badge docs">文档</span></summary><p class="claim">同卡球员可用 App 填分，成绩榜在一轮中实时更新。</p><p class="evidence-guide"><strong>原页位置</strong>「Live scoring and leaderboards」段。</p><a href="https://help.udisc.com/en/articles/10705417-udisc-leagues-events-what-you-can-do#:~:text=Live%20scoring%20and%20leaderboards" aria-label="UDisc · App 记分和实时榜的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">网站／App</span><details data-evidence="docs"><summary><span class="feature-title">网页和 App 查联赛</span><span class="badge docs">文档</span></summary><p class="claim">球员可以在 UDisc 网站和 App 按联赛筛选。</p><p class="evidence-guide"><strong>原页位置</strong>「How to find a league near you」分别列出了 App 和网页路径。</p><a href="https://help.udisc.com/en/articles/10705394-udisc-league-player-guide#:~:text=How%20to%20find%20a%20league%20near%20you" aria-label="UDisc · 网页和 App 查联赛的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">报表／集成</span><details data-evidence="docs"><summary><span class="feature-title">导出活动赛果</span><span class="badge docs">文档</span></summary><p class="claim">活动结束后可从成绩管理界面导出结果。</p><p class="evidence-guide"><strong>原页位置</strong>官方「How can I export results after an event finishes?」的导出步骤。</p><a href="https://help.udisc.com/en/articles/10859468-how-can-i-export-results-after-an-event-finishes" aria-label="UDisc · 导出活动赛果的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td>
     </tr>
 <tr data-platform="7">
       <th scope="row"><span>PlayHQ</span></th>
-      <td class="sport"><span>多项目体育赛事</span><small>澳洲通用平台对照</small></td><td><span class="mobile-label" aria-hidden="true">队伍／排赛</span><details>
-    <summary><span class="feature-title">赛季与排赛</span><span class="badge docs">文档</span></summary>
-    <p>可按赛季、队伍及分组生成、公布和更新赛程。</p>
-    <a href="https://support.playhq.com/hc/en-us/articles/23953196535452-Getting-Started-Setting-up-Competitions-Fixtures-in-PlayHQ" aria-label="PlayHQ · 赛季与排赛的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">计分／赛果</span><details>
-    <summary><span class="feature-title">电子计分</span><span class="badge docs">文档</span></summary>
-    <p>有比赛日电子计分、统计、积分榜和结果门户。</p>
-    <a href="https://get.playhq.com/" aria-label="PlayHQ · 电子计分的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">网站／App</span><details>
-    <summary><span class="feature-title">官网与应用</span><span class="badge docs">文档</span></summary>
-    <p>可用俱乐部站点同步比赛数据，部分运动有 App。</p>
-    <a href="https://support.playhq.com/hc/en-us/articles/23892350911388-PlayHQ-Websites" aria-label="PlayHQ · 官网与应用的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">报表／集成</span><details>
-    <summary><span class="feature-title">报表与 API</span><span class="badge docs">文档</span></summary>
-    <p>可查项目、报名、财务和计分报告，API 面向获准的集成方。</p>
-    <a href="https://support.playhq.com/hc/en-us/articles/23949453276572-How-To-Use-PlayHQ-API-s" aria-label="PlayHQ · 报表与 API的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td>
+      <td class="sport"><span>多项目体育赛事</span><small>澳洲通用平台对照</small></td><td><span class="mobile-label" aria-hidden="true">队伍／排赛</span><details data-evidence="docs"><summary><span class="feature-title">生成联赛赛程</span><span class="badge docs">文档</span></summary><p class="claim">官方列出俱乐部联赛赛程的生成流程。</p><p class="evidence-guide"><strong>原页位置</strong>「Generating a Domestic Competition Fixture」。</p><a href="https://support.playhq.com/hc/en-us/articles/30283861682972-Generating-a-Domestic-Competition-Fixture" aria-label="PlayHQ · 生成联赛赛程的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">计分／赛果</span><details data-evidence="docs"><summary><span class="feature-title">比赛日电子计分</span><span class="badge docs">文档</span></summary><p class="claim">有独立电子计分流程，可为比赛建立记分会话。</p><p class="evidence-guide"><strong>原页位置</strong>「Setting up an electronic scoring session」的登录及设置步骤。</p><a href="https://support.playhq.com/hc/en-us/articles/23950393810972-Setting-up-an-electronic-scoring-session" aria-label="PlayHQ · 比赛日电子计分的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">网站／App</span><details data-evidence="docs"><summary><span class="feature-title">组织网站同步比赛数据</span><span class="badge docs">文档</span></summary><p class="claim">官方介绍 PlayHQ Websites，以及可在此显示的赛程、结果、积分榜等信息。</p><p class="evidence-guide"><strong>原页位置</strong>「PlayHQ Websites」正文的同步数据说明。</p><a href="https://support.playhq.com/hc/en-us/articles/23892350911388-PlayHQ-Websites" aria-label="PlayHQ · 组织网站同步比赛数据的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">报表／集成</span><details data-evidence="docs"><summary><span class="feature-title">开发者 API</span><span class="badge docs">文档</span></summary><p class="claim">官方公布 API 使用流程和访问条件。</p><p class="evidence-guide"><strong>原页位置</strong>「How To Use PlayHQ API's」的访问和使用说明。</p><a href="https://support.playhq.com/hc/en-us/articles/23949453276572-How-To-Use-PlayHQ-API-s" aria-label="PlayHQ · 开发者 API的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td>
     </tr>
 <tr data-platform="8">
       <th scope="row"><span>Member Jungle</span></th>
-      <td class="sport"><span>匹克球</span><small>Avalon Beach 官网与会员</small></td><td><span class="mobile-label" aria-hidden="true">队伍／排赛</span><span class="unknown">待核实</span></td><td><span class="mobile-label" aria-hidden="true">计分／赛果</span><span class="unknown">待核实</span></td><td><span class="mobile-label" aria-hidden="true">网站／App</span><details>
-    <summary><span class="feature-title">官网和会员 App</span><span class="badge docs">文档</span></summary>
-    <p>支持网站、移动端、文件、目录、电子会员卡与投票等模块。</p>
-    <a href="https://api.memberjungle.com/pricing" aria-label="Member Jungle · 官网和会员 App的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td><td><span class="mobile-label" aria-hidden="true">报表／集成</span><details>
-    <summary><span class="feature-title">会员及活动报表</span><span class="badge docs">文档</span></summary>
-    <p>提供会员、活动和订单报表。外部 API 开放范围待核实。</p>
-    <a href="https://support.memberjungle.com/events-module" aria-label="Member Jungle · 会员及活动报表的核查依据" target="_blank" rel="noopener noreferrer">查看依据 <span aria-hidden="true">↗</span></a>
-  </details></td>
+      <td class="sport"><span>匹克球</span><small>Avalon Beach 官网与会员</small></td><td><span class="mobile-label" aria-hidden="true">队伍／排赛</span><details data-evidence="pending"><summary><span class="feature-title">竞技排赛</span><span class="badge pending">待核实</span></summary><p class="claim">活动重复排期有文档，比赛对阵生成待核实。</p></details></td><td><span class="mobile-label" aria-hidden="true">计分／赛果</span><details data-evidence="pending"><summary><span class="feature-title">竞技计分</span><span class="badge pending">待核实</span></summary><p class="claim">尚缺逐场比分录入和联赛积分榜功能的证据。</p></details></td><td><span class="mobile-label" aria-hidden="true">网站／App</span><details data-evidence="docs"><summary><span class="feature-title">网站与会员 App 联动</span><span class="badge docs">文档</span></summary><p class="claim">官方说明移动 App 与网站联动，可沟通、批准会籍和管理活动出勤。</p><p class="evidence-guide"><strong>原页位置</strong>「Member Jungle App Module」标题下的说明。</p><a href="https://support.memberjungle.com/member-jungle-app-module" aria-label="Member Jungle · 网站与会员 App 联动的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td><td><span class="mobile-label" aria-hidden="true">报表／集成</span><details data-evidence="docs"><summary><span class="feature-title">会员缴费和活动付款报表</span><span class="badge docs">文档</span></summary><p class="claim">系统有会员和活动付款报告，可查订单及支付状态。</p><p class="evidence-guide"><strong>原页位置</strong>「Membership Payments Report」及「Event Payments Report」。</p><a href="https://support.memberjungle.com/payment-reports-in-member-jungle#:~:text=Event%20Payments%20Report" aria-label="Member Jungle · 会员缴费和活动付款报表的核查依据" target="_blank" rel="noopener noreferrer">打开官方说明 <span aria-hidden="true">↗</span></a></details></td>
     </tr></tbody>
     </table>
   </section>
